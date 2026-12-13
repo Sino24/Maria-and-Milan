@@ -14,7 +14,6 @@ export default function Nav() {
       <ul>
         <li><a href="#invitation">Ceremony</a></li>
         <li><a href="#party">Party</a></li>
-        <li><a href="#venue">Venues</a></li>
         <li><a href="#photos">Photos</a></li>
       </ul>
     </nav>

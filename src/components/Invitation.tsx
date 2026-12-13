@@ -1,5 +1,5 @@
 import type { Invite } from '../invites'
-import { CHURCH, FAMILIES } from '../invites'
+import { CHURCH, FAMILIES, dirUrl } from '../invites'
 
 export default function Invitation({ invite }: { invite: Invite }) {
   const { date } = invite
@@ -57,7 +57,7 @@ export default function Invitation({ invite }: { invite: Invite }) {
               <i>{date.year}</i>
             </span>
           </div>
-          <a className="pill ghost-light" href="#venue">Venue maps</a>
+          <a className="pill ghost-light" href={dirUrl(CHURCH.mapQuery)} target="_blank" rel="noopener noreferrer">View Directions</a>
         </div>
       </div>
     </section>

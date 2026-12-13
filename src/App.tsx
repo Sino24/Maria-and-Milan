@@ -8,7 +8,6 @@ import Verse from './components/Verse'
 import Countdown from './components/Countdown'
 import Invitation from './components/Invitation'
 import Party from './components/Party'
-import Venue from './components/Venue'
 import Schedule from './components/Schedule'
 import Gallery from './components/Gallery'
 import Blessings from './components/Blessings'
@@ -45,7 +44,6 @@ export default function App() {
         <Countdown invite={invite} />
         <Invitation invite={invite} />
         <Party />
-        <Venue />
         <Schedule />
         <Gallery />
         <Blessings />

@@ -1,4 +1,4 @@
-import { CAL, PARTY, calendarUrl } from '../invites'
+import { CAL, PARTY, calendarUrl, dirUrl } from '../invites'
 
 const DAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
 const OFFSET = (new Date(2027, 0, 1).getDay() + 6) % 7 // Monday-first
@@ -29,6 +29,12 @@ export default function Party() {
           </div>
         </div>
         <a className="link-gold" href={calendarUrl(CAL.ceremony)} target="_blank" rel="noopener noreferrer">Add to calendar</a>
+
+        <div className="party-venue">
+          <p className="party-venue-name">{PARTY.venue}</p>
+          <p className="party-venue-addr">{PARTY.address}</p>
+          <a className="pill" href={dirUrl(PARTY.mapQuery)} target="_blank" rel="noopener noreferrer">View Directions</a>
+        </div>
       </div>
     </section>
   )

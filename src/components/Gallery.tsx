@@ -48,18 +48,16 @@ export default function Gallery() {
   }
 
   return (
-    <section className="section dark crimson gallery" id="photos">
+    <section className="section gallery book" id="photos">
+      <div className="nb-spiral" aria-hidden="true" />
       <div className="wrap" data-reveal>
         <p className="eyebrow">Pages from our story</p>
         <h2 className="sec-title">Our <em>moments</em></h2>
         <div className="sec-rule" />
-        <p className="sec-sub">Swipe through · tap a photo to open it</p>
+        <p className="sec-sub">Maria <span>&amp;</span> Milan · 30.01.2027</p>
       </div>
 
-      <div className="notebook" data-reveal>
-        <div className="nb-spiral" aria-hidden="true" />
-        <p className="nb-head">Maria <span>&amp;</span> Milan <small>· 30.01.2027</small></p>
-
+      <div className="notebook">
         <div className="nb-track" ref={track} onScroll={onScroll} tabIndex={0} aria-label="Photo carousel">
           {photos.map((src, i) => (
             <button

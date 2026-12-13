@@ -16,13 +16,6 @@ export default function Party() {
         <div className="sec-rule" />
         <p className="lead-in party-lead">The engagement party will take place at</p>
         <p className="party-time">{PARTY.time} <span>·</span> Saturday</p>
-        <div className="bigdate dark-text">
-          <b>30</b>
-          <span>
-            <i>January</i>
-            <i>2027</i>
-          </span>
-        </div>
 
         <div className="cal" role="img" aria-label="January 2027 calendar, 30th highlighted">
           <p className="cal-title">January 2027</p>

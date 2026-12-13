@@ -5,7 +5,7 @@ export default function Cover({ invite, opened, onOpen }: { invite: Invite; open
   const { date } = invite
   return (
     <div className={`cover${opened ? ' open' : ''}`} aria-hidden={opened}>
-            <p className="cover-label">The {invite.label}</p>
+      <p className="cover-label">The {invite.label}</p>
 
       <div className="cover-photo">
         <div className="zoom">

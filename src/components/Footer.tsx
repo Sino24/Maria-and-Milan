@@ -1,13 +1,10 @@
-import type { Invite } from '../invites'
-
 const WA = 'https://wa.me/919895482769?text=' + encodeURIComponent('Hi, I saw the Maria & Milan engagement invitation and would like a digital invitation like this.')
 
-export default function Footer({ invite }: { invite: Invite }) {
+export default function Footer() {
   return (
     <footer className="footer dark deep">
       <p className="footer-names">Maria &amp; Milan</p>
       <p>With love and gratitude</p>
-      <p>{invite.longDate}</p>
 
       <div className="credit">
         <p className="credit-lead">Want an invitation like this?</p>

@@ -55,11 +55,10 @@ export const PARTY = {
 }
 
 export const SCHEDULE = [
-  { time: '9:00 AM', what: 'Prayer at home' },
-  { time: '10:30 AM', what: 'Engagement ceremony at Church' },
-  { time: '11:30 AM', what: 'Reception' },
-  { time: '11:35 AM', what: 'Main course' },
-  { time: '1:00 PM', what: 'Farewell' },
+  { time: '9:00 AM', what: 'Prayer at Home' },
+  { time: '10:30 AM', what: 'Betrothal ceremony at Church' },
+  { time: '11:30 AM', what: 'Reception and Luncheon' },
+  { time: '2:00 PM', what: 'Farewell' },
 ]
 
 export const CAL = {

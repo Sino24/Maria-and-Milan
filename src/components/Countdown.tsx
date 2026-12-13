@@ -5,7 +5,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
 
 export default function Countdown({ invite }: { invite: Invite }) {
   const c = useCountdown(invite.target)
-  const ticker = `Maria ✦ Milan ✦ ${invite.label} · ${invite.longDate} ✦ Velichiyani, Kanjirappally ✦ `
+  const ticker = `Maria ✦ Milan ✦ The ${invite.label} ✦ Velichiyani, Kanjirappally ✦ `
   return (
     <>
       <div className="ticker" aria-hidden="true">

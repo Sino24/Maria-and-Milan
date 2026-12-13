@@ -8,7 +8,6 @@ export default function Hero({ invite, opened }: { invite: Invite; opened: boole
       <div className="hero-in">
         <p className="hero-label">{invite.label}</p>
         <h2 className="hero-names">Maria &amp; Milan</h2>
-        <p className="hero-date">{invite.coverDate}</p>
       </div>
       <a className="scroll-cue" href="#invitation" aria-label="Scroll down">
         <span />

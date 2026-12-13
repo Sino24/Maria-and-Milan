@@ -50,7 +50,7 @@ export default function App() {
         <Gallery />
         <Blessings />
       </main>
-      <Footer invite={invite} />
+      <Footer />
       {music.available && (
         <button
           className={`music${music.playing ? ' playing' : ''}`}

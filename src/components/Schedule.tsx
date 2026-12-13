@@ -10,10 +10,10 @@ export default function Schedule() {
         </h2>
         <div className="sec-rule" />
         <ol className="timeline">
-          {SCHEDULE.map((s) => (
-            <li key={s.time}>
+          {SCHEDULE.map((s, i) => (
+            <li key={s.what}>
               <span className="t-time">{s.time}</span>
-              <span className="t-dot" aria-hidden="true" />
+              <span className="t-dot" aria-hidden="true">{i + 1}</span>
               <span className="t-what">{s.what}</span>
             </li>
           ))}

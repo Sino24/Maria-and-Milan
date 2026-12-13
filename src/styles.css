@@ -18,7 +18,7 @@ body {
   font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.6;
   color: var(--ink); background: var(--snow); -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-body.locked { overflow: hidden; }
+body.locked, body.lb-open { overflow: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 em, i, cite { font-style: normal; }
@@ -169,7 +169,7 @@ blockquote { font-style: italic; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
 .actions .pill { padding: .95rem 1.7rem; font-size: .7rem; }
 
-.lightbox { position: fixed; inset: 0; z-index: 200; background: rgba(20, 3, 7, .95); display: grid; place-items: center; padding: 1rem; animation: fade .4s both; }
+.lightbox { position: fixed; inset: 0; z-index: 300; overscroll-behavior: contain; touch-action: none; background: rgba(20, 3, 7, .95); display: grid; place-items: center; padding: 1rem; animation: fade .4s both; }
 .lightbox img { max-height: 90svh; max-width: 92vw; object-fit: contain; animation: lbIn .7s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lbIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
@@ -343,7 +343,7 @@ blockquote { font-style: italic; }
 
 /* sideways carousel: swipe left/right on phones, drag/arrows elsewhere */
 .nb-track {
-  position: relative; z-index: 1; display: flex; gap: 1.2rem; overflow-x: auto; overscroll-behavior-x: contain;
+  position: relative; z-index: 1; display: flex; gap: 1.2rem; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
   margin: .6rem -1.3rem 0 -.4rem; padding: 1.6rem 1.3rem 2.4rem .4rem; scroll-padding-inline: .4rem;
 }
@@ -404,7 +404,7 @@ blockquote { font-style: italic; }
 }
 .gallery.book::before { display: none; }
 .gallery.book::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .45; mix-blend-mode: multiply; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .55 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
-.gallery.book > * { position: relative; z-index: 1; }
+.gallery.book > *:not(.lightbox) { position: relative; z-index: 1; }
 .gallery.book > .nb-spiral { position: absolute; z-index: 3; left: -17px; top: 0; bottom: 0; }
 .gallery.book .wrap { max-width: none; margin: 0; }
 .gallery.book .eyebrow { color: #9a5a63; padding-left: 0; margin-bottom: .6rem; font-size: .8rem; }

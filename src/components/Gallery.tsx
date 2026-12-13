@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { photos } from '../photos'
 
 const TILT = [-1.8, 1.4, -1.1, 1.9, -1.5]
@@ -8,10 +9,12 @@ export default function Gallery() {
   const [lb, setLb] = useState<number | null>(null)
   const [active, setActive] = useState(0)
   const track = useRef<HTMLDivElement>(null)
+  const touchX = useRef<number | null>(null)
   const total = photos.length
 
   const step = useCallback((dir: number) => setLb((i) => (i === null ? i : (i + dir + total) % total)), [total])
 
+  // Lightbox: lock page scroll only while it is open, and always release it on close/unmount.
   useEffect(() => {
     if (lb === null) return
     const key = (e: KeyboardEvent) => {
@@ -20,10 +23,10 @@ export default function Gallery() {
       if (e.key === 'ArrowLeft') step(-1)
     }
     window.addEventListener('keydown', key)
-    document.body.classList.add('locked')
+    document.body.classList.add('lb-open')
     return () => {
       window.removeEventListener('keydown', key)
-      document.body.classList.remove('locked')
+      document.body.classList.remove('lb-open')
     }
   }, [lb, step])
 
@@ -46,6 +49,35 @@ export default function Gallery() {
     const s = el?.children[Math.max(0, Math.min(total - 1, i))] as HTMLElement | undefined
     if (el && s) el.scrollTo({ left: s.offsetLeft - (el.clientWidth - s.offsetWidth) / 2, behavior: 'smooth' })
   }
+
+  const onTouchStart = (e: React.TouchEvent) => { touchX.current = e.touches[0].clientX }
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchX.current === null) return
+    const dx = e.changedTouches[0].clientX - touchX.current
+    touchX.current = null
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1)
+  }
+
+  // Rendered through a portal into <body> so no section/transform/overflow can trap or hide it.
+  const lightbox =
+    lb !== null
+      ? createPortal(
+          <div
+            className="lightbox"
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setLb(null)}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
+            <button className="lb-close" onClick={() => setLb(null)} aria-label="Close">×</button>
+            <button className="lb-nav prev" onClick={(e) => { e.stopPropagation(); step(-1) }} aria-label="Previous">‹</button>
+            <img key={lb} src={photos[lb]} alt="" onClick={(e) => e.stopPropagation()} />
+            <button className="lb-nav next" onClick={(e) => { e.stopPropagation(); step(1) }} aria-label="Next">›</button>
+          </div>,
+          document.body,
+        )
+      : null
 
   return (
     <section className="section gallery book" id="photos">
@@ -84,14 +116,7 @@ export default function Gallery() {
         <p className="nb-end">{active + 1} / {total}</p>
       </div>
 
-      {lb !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setLb(null)}>
-          <button className="lb-close" onClick={() => setLb(null)} aria-label="Close">×</button>
-          <button className="lb-nav prev" onClick={(e) => { e.stopPropagation(); step(-1) }} aria-label="Previous">‹</button>
-          <img key={lb} src={photos[lb]} alt="" onClick={(e) => e.stopPropagation()} />
-          <button className="lb-nav next" onClick={(e) => { e.stopPropagation(); step(1) }} aria-label="Next">›</button>
-        </div>
-      )}
+      {lightbox}
     </section>
   )
 }

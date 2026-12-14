@@ -15,7 +15,12 @@ export default function Party() {
         </h2>
         <div className="sec-rule" />
         <p className="lead-in party-lead">The engagement party will take place at</p>
+        <h3 className="party-venue">{PARTY.venue}</h3>
+        <p className="party-addr">{PARTY.address}</p>
         <p className="party-time">{PARTY.time} <span>·</span> Saturday</p>
+        <div className="actions party-dir">
+          <a className="pill" href={dirUrl(PARTY.mapQuery)} target="_blank" rel="noopener noreferrer">View Directions</a>
+        </div>
 
         <div className="cal" role="img" aria-label="January 2027 calendar, 30th highlighted">
           <p className="cal-title">January 2027</p>
@@ -29,12 +34,6 @@ export default function Party() {
           </div>
         </div>
         <a className="link-gold" href={calendarUrl(CAL.ceremony)} target="_blank" rel="noopener noreferrer">Add to calendar</a>
-
-        <div className="party-venue">
-          <p className="party-venue-name">{PARTY.venue}</p>
-          <p className="party-venue-addr">{PARTY.address}</p>
-          <a className="pill" href={dirUrl(PARTY.mapQuery)} target="_blank" rel="noopener noreferrer">View Directions</a>
-        </div>
       </div>
     </section>
   )

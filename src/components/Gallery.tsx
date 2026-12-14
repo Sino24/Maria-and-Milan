@@ -86,7 +86,7 @@ export default function Gallery() {
         <p className="eyebrow">Pages from our story</p>
         <h2 className="sec-title">Our <em>moments</em></h2>
         <div className="sec-rule" />
-        <p className="sec-sub">Maria <span>&amp;</span> Milan · 30.01.2027</p>
+        <p className="sec-sub">Maria <span>&amp;</span> Milan</p>
       </div>
 
       <div className="notebook">

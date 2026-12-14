@@ -38,7 +38,7 @@ export default function Invitation({ invite }: { invite: Invite }) {
           ))}
         </div>
 
-        <p className="announce">We joyfully announce the engagement of our children</p>
+        <p className="announce">We joyfully announce the betrothal of our children</p>
 
         <p className="couple-name">Maria George</p>
         <p className="couple-role">Bride</p>
